@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Student Performance Analysis System</h1>
+            <nav>
+                <ul>
+                    <li><a href="#dashboard" onclick="showSection('dashboard')">Dashboard</a></li>
+                    <li><a href="#add-student" onclick="showSection('add-student')">Add Student</a></li>
+                    <li><a href="#analytics" onclick="showSection('analytics')">Analytics</a></li>
+                    <li><a href="#reports" onclick="showSection('reports')">Reports</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+                        <p class="stat-value" id="total-students">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average GPA</h3>
+                        <p class="stat-value" id="avg-gpa">0.0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Top Performer</h3>
+                        <p class="stat-value" id="top-performer">N/A</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pass Rate</h3>
+                        <p class="stat-value" id="pass-rate">0%</p>
+                    </div>
+                </div>
+
+                <div class="students-list">
+                    <h3>Student List</h3>
+                    <table id="students-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Math</th>
+                                <th>Science</th>
+                                <th>English</th>
+                                <th>GPA</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add Student Section -->
+            <section id="add-student" class="section">
+                <div class="section-header">
+                    <h2>Add New Student</h2>
+                </div>
+                <form id="student-form" class="form">
+                    <div class="form-group">
+                        <label for="student-name">Name:</label>
+                        <input type="text" id="student-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-email">Email:</label>
+                        <input type="email" id="student-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-math">Math Score:</label>
+                        <input type="number" id="student-math" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-science">Science Score:</label>
+                        <input type="number" id="student-science" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-english">English Score:</label>
+                        <input type="number" id="student-english" min="0" max="100" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                </form>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="section">
+                <div class="section-header">
+                    <h2>Performance Analytics</h2>
+                </div>
+                <div class="analytics-container">
+                    <div class="analytics-card">
+                        <h3>Subject Performance</h3>
+                        <canvas id="subject-chart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Grade Distribution</h3>
+                        <canvas id="grade-chart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Performance Trend</h3>
+                        <div id="performance-stats">
+                            <p>Highest Score: <span id="highest-score">0</span></p>
+                            <p>Lowest Score: <span id="lowest-score">0</span></p>
+                            <p>Average Score: <span id="average-score">0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div class="section-header">
+                    <h2>Reports & Downloads</h2>
+                </div>
+                <div class="reports-container">
+                    <button class="btn btn-secondary" onclick="downloadReport('csv')">📥 Download CSV</button>
+                    <button class="btn btn-secondary" onclick="downloadReport('json')">📥 Download JSON</button>
+                    <button class="btn btn-secondary" onclick="printReport()">🖨️ Print Report</button>
+                </div>
+                <div id="report-content" class="report-content">
+                    <h3>Performance Report</h3>
+                    <div id="report-table"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Student Performance Analysis System | All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
